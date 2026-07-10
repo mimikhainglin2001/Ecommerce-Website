@@ -1,37 +1,41 @@
 .newsletter {
-  width: 65%;
-  height: 40vh;
+  width: min(90%, 1280px);
+  min-height: 40vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  margin: auto;
-  padding: 0px 140px;
-  margin-bottom: 150px;
+  margin: 0 auto 150px;
+  padding: 40px 24px;
   background: linear-gradient(180deg, #fde1ff 0%, #e1ffea22 60%);
   gap: 30px;
 }
 .newsletter h1 {
   color: #454545;
-  font-size: 55px;
+  font-size: clamp(2rem, 4vw, 3.4375rem);
   font-weight: 600;
+  text-align: center;
 }
 .newsletter p {
   color: #454545;
   font-size: 20px;
+  text-align: center;
 }
 .newsletter div {
   display: flex;
   align-items: center;
   justify-content: space-between;
   background: white;
-  width: 730px;
-  height: 70px;
-  border-radius: 1px solid #e3e3e3;
+  width: min(100%, 730px);
+  min-height: 70px;
+  border: 1px solid #e3e3e3;
+  border-radius: 80px;
+  padding: 8px;
 }
 .newsletter input {
-  width: 500px;
-  margin-left: 30px;
+  flex: 1;
+  min-width: 0;
+  margin-left: 22px;
   border: none;
   outline: none;
   color: #616161;
@@ -46,4 +50,21 @@
   color: white;
   font-size: 16px;
   cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .newsletter div {
+    flex-direction: column;
+    border-radius: 24px;
+  }
+
+  .newsletter input {
+    width: 100%;
+    margin: 0;
+    padding: 12px 16px;
+  }
+
+  .newsletter div button {
+    width: 100%;
+  }
 }
